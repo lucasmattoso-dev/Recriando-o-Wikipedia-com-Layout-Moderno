@@ -1,0 +1,341 @@
+/* Reset e acessibilidade básica */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8f9fa;
+    color: #222;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Foco visível para acessibilidade */
+a, button, input, textarea, select {
+    outline-color: #3366cc;
+    outline-width: 2px;
+    outline-style: solid;
+    outline-offset: 2px;
+}
+
+a:focus, button:focus, input:focus, textarea:focus, select:focus {
+    outline: 2px solid #3366cc;
+    outline-offset: 2px;
+}
+
+/* Header */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    padding: 16px 32px;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header .logo img {
+    width: 180px;
+    display: block;
+}
+
+header .psearch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header .search {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-size: 1rem;
+    background: #f8f9fa;
+    transition: border-color 0.2s;
+}
+
+header .search:focus {
+    border-color: #3366cc;
+}
+
+header .search-button {
+    padding: 8px 16px;
+    border: none;
+    background: #3366cc;
+    color: #fff;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+header .search-button:hover,
+header .search-button:focus {
+    background: #254a91;
+}
+
+/* Conteúdo principal */
+.content {
+    display: flex;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+/* Menu lateral */
+nav[aria-label="Menu lateral"] {
+    min-width: 200px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    padding: 24px 16px;
+    height: fit-content;
+}
+
+nav h3 {
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+    color: #3366cc;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav ul li {
+    margin-bottom: 10px;
+}
+
+nav ul li a {
+    color: #254a91;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: #ff9800;
+    text-decoration: underline;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    padding: 32px 24px;
+}
+
+.main h1 {
+    font-size: 2.2rem;
+    margin-bottom: 24px;
+    color: #254a91;
+}
+
+.main h2 {
+    font-size: 1.3rem;
+    margin-top: 32px;
+    margin-bottom: 8px;
+    color: #3366cc;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 12px 0 18px 0;
+}
+
+.def {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.def p {
+    flex: 2;
+    margin-bottom: 16px;
+}
+
+.onepiece {
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin-top: 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+/* Aside (Infobox) */
+.anchors {
+    min-width: 260px;
+    max-width: 320px;
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    padding: 18px 14px;
+    font-size: 0.98rem;
+    align-self: flex-start;
+}
+
+.info-box {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.info-box figure {
+    margin: 0 0 10px 0;
+}
+
+.info-box img,
+.aside-logo {
+    width: 90%;
+    max-width: 180px;
+    height: auto;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    background: #fff;
+    border: 1px solid #d6d8db;
+    padding: 4px;
+}
+
+.info-box figcaption {
+    font-size: 0.93em;
+    color: #555;
+    margin-bottom: 8px;
+    margin-top: 2px;
+}
+
+.info-list {
+    text-align: left;
+    font-size: 0.97rem;
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.info-list li {
+    margin-bottom: 7px;
+    line-height: 1.4;
+}
+
+.info-list ul {
+    margin-top: 4px;
+    margin-bottom: 4px;
+    margin-left: 18px;
+    list-style: disc;
+    font-size: 0.95em;
+    padding-left: 16px;
+}
+
+.info-list strong {
+    color: #254a91;
+    font-weight: 600;
+}
+
+/* Footer */
+.footer {
+    background: #254a91;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    border-radius: 0 0 8px 8px;
+    font-size: 1rem;
+}
+
+.footer a {
+    color: #ff9800;
+    text-decoration: underline;
+}
+
+.footer a:focus,
+.footer a:hover {
+    color: #fff;
+    background: #ff9800;
+    border-radius: 3px;
+    padding: 0 2px;
+    text-decoration: none;
+}
+
+/* Visually hidden (para acessibilidade de labels) */
+.visually-hidden {
+    position: absolute !important;
+    height: 1px; width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+}
+
+/* Responsividade */
+@media (max-width: 1100px) {
+    .content {
+        gap: 16px;
+        max-width: 98vw;
+    }
+    .anchors {
+        max-width: 260px;
+    }
+}
+
+@media (max-width: 900px) {
+    .content {
+        flex-direction: column;
+        gap: 16px;
+    }
+    nav[aria-label="Menu lateral"], .anchors {
+        min-width: unset;
+        width: 100%;
+        max-width: 100%;
+    }
+    .main {
+        padding: 24px 12px;
+    }
+    .anchors {
+        margin: 24px 0 0 0;
+        align-self: unset;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 8px;
+    }
+    .main {
+        padding: 16px 4px;
+    }
+    .footer {
+        font-size: 0.95rem;
+        padding: 14px 0;
+    }
+    .anchors {
+        padding: 12px 4px;
+    }
+}
+
+/* Melhorias para navegação por teclado */
+a, button {
+    transition: box-shadow 0.2s;
+}
+
+a:focus-visible, button:focus-visible {
+    box-shadow: 0 0 0 2px #ff9800;
+}
+
+/* Fim
